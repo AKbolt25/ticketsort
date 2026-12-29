@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketSort</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #20242c; background: #f6f5f2; margin: 0; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 24px; margin: 0; }
+  label { display: block; margin: 24px 0 6px; font-weight: 600; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 120px; font: inherit; padding: 12px; border: 1px solid #b9b7b0; border-radius: 6px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid #b9b7b0; background: #fff; cursor: pointer; margin: 8px 6px 0 0; }
+  button[type=submit] { background: #2b4a7f; border-color: #2b4a7f; color: #fff; }
+  :focus-visible { outline: 3px solid #9db8e6; outline-offset: 1px; }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; background: #fff; border: 1px solid #dddad2; border-radius: 8px; padding: 18px; margin-top: 24px; }
+  dt { color: #5f6470; } dd { margin: 0; overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>TicketSort</h1>
+  <p>Sorts support messages written in English, Hindi or Hinglish.</p>
+  <form>
+    <label for="text">Customer message</label>
+    <textarea id="text" maxlength="4000" required></textarea>
+    <button type="submit">Sort message</button>
+    <button type="button" data-try="I was charged twice for my order, please fix this today">Try English</button>
+    <button type="button" data-try="मेरा पार्सल अभी तक नहीं आया, डिलीवरी कब होगी?">Try Hindi</button>
+    <button type="button" data-try="Mera refund nahi aaya bhai, paise wapas kab milenge">Try Hinglish</button>
+  </form>
+  <div id="out" role="status"></div>
+</main>
+<script>
+  const box = document.querySelector("#text"), out = document.querySelector("#out");
+  document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => { box.value = b.dataset.try; box.focus(); });
+  document.querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    out.textContent = "Sorting…";
+    try {
+      const res = await fetch("/api/triage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: box.value }) });
+      if (!res.ok) throw new Error();
+      const r = await res.json(), list = document.createElement("dl");
+      const rows = { Category: r.category, Urgent: r.urgent ? "Yes" : "No", Language: r.language, Summary: r.summary, "Draft reply": r.reply, "Sorted by": r.source === "ai" ? "AI" : "Keyword rules" };
+      for (const [name, value] of Object.entries(rows)) {
+        list.append(Object.assign(document.createElement("dt"), { textContent: name }), Object.assign(document.createElement("dd"), { textContent: value }));
+      }
+      out.replaceChildren(list);
+    } catch { out.textContent = "Could not sort this message. Please try again."; }
+  };
+</script>
+</html>

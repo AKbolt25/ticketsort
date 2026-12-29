@@ -1,0 +1,37 @@
+text,category,urgent
+I returned the shoes last week but the refund has not reached my bank,refund,no
+Please send my money back. The colour is wrong and I sent it back already,refund,no
+Mera refund abhi tak nahi aaya. Do hafte ho gaye,refund,no
+Paise wapas kab milenge? Maine saaman lauta diya,refund,no
+मुझे रिफंड चाहिए क्योंकि सामान टूटा हुआ था,refund,no
+I will file a complaint if I don't get my refund by tonight,refund,yes
+I was charged twice for one order,payment,yes
+UPI payment failed but the amount was deducted from my account,payment,yes
+Account se paise kat gaye lekin order confirm nahi hua,payment,yes
+Can I pay by credit card in instalments?,payment,no
+पेमेंट हो गया पर रसीद नहीं मिली,payment,no
+I need a GST invoice for last month's purchase,payment,no
+Where is my parcel? Tracking has not moved for five days,delivery,no
+Order kab aayega? Tracking pe kuch nahi dikh raha,delivery,no
+मेरा पार्सल कब आएगा,delivery,no
+The courier marked it delivered but I got nothing,delivery,yes
+It is a birthday gift for tomorrow and it still hasn't shipped,delivery,yes
+Can you change my delivery address before it ships?,delivery,no
+I can't log in. It says my password is wrong,account,yes
+OTP nahi aa raha hai login ke liye,account,yes
+Someone changed the email on my account and I am locked out,account,yes
+मेरा खाता बंद कर दीजिए,account,no
+How do I update my phone number?,account,no
+Please delete my profile and all my data,account,no
+The app crashes every time I open the cart,technical,no
+App chal nahi raha update ke baad,technical,no
+Website shows a blank page on checkout,technical,no
+ऐप में बार बार एरर आ रहा है,technical,no
+Search gives no results for anything since this morning,technical,no
+Photos upload nahi ho rahe review mein,technical,no
+Do you have a shop in Jaipur?,other,no
+Do you sell gift cards?,other,no
+Aapke paas bade size ke kurte hain kya,other,no
+Just wanted to say your team was very helpful,other,no
+क्या आप थोक में बेचते हैं,other,no
+Are you hiring for customer support?,other,no
